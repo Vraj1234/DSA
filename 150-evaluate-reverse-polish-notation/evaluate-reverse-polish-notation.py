@@ -1,19 +1,33 @@
 class Solution:
-    def evalRPN(self, tokens: List[str]) -> int:
+    def evalRPN(self, tokens: list[str]) -> int:
+        operators = {"+", "*", "-", "/"}
         stack = []
-        for x in tokens:
-            if x in "+-/*":
-                denom = stack.pop()
-                num = stack.pop()
-                if x == "+":
-                    stack.append(denom+num)
-                if x == "-":
-                    stack.append(num-denom)
-                if x == "*":
-                    stack.append(denom*num)
-                if x == "/":
-                    stack.append(int(num/denom))
+        def calc_res (p1, p2, t):
+            if t == "*":
+                return p1*p2
+            if t == "+":
+                return p1+p2
+            if t == "-":
+                return p2-p1
+            if t == "/":
+                if (p1<0 and p2<0) or (p1>0 and p2>0):
+                    return abs(p2)//abs(p1)
+                else:
+                    return -1 * (abs(p2)//abs(p1))
+
+        for t in tokens:
+            if t in operators:
+                p1 = stack.pop()
+                p2 = stack.pop()
+                r = str(calc_res(int(p1), int(p2), t))
+                print(p2, t, p1, "=", r)
+                stack.append(r)
             else:
-                stack.append(int(x))
+                stack.append(t)
         
-        return stack[-1]
+        return int(stack[-1])
+                
+            
+
+
+        
